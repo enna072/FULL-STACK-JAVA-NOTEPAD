@@ -1,0 +1,126 @@
+Beginner:
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+Given a string "hello world", print the string in reverse.
+-------------------------------------------------------------
+StringBuilder sb=new StringBuilder("Fahim morshed Enna");
+		sb.reverse();
+		System.out.println(sb);
+-------------------------------------------------------------
+
+
+
+
+
+
+Count how many vowels appear in a given string.
+-------------------------------------------------------------
+String s="oooooooooo";
+		int vowelCount=0;
+		char[] charArray=s.toCharArray();
+		String vowelString="aeiouAEIOU";
+		for(char ch:charArray){
+			String char_to_String=String.valueOf(ch);
+			if(vowelString.contains(char_to_String)){
+				vowelCount++;
+			}
+		}
+		System.out.println(vowelCount);
+--------------------------------------------------------------
+
+
+
+
+
+
+Given a string "JavaProgramming", extract:
+
+"Java"
+
+"Programming
+---------------------------------------------------------------
+String s="javaProgramming";
+		String s1=s.substring(0,4);
+		String s2=s.substring(4);
+		System.out.println(s1+"\n"+s2);
+
+----------------------------------------------------------------
+
+
+
+
+
+
+Check if a string is a palindrome (case-insensitive).
+----------------------------------------------------------------
+	Scanner sc=new Scanner(System.in);
+		String s=sc.nextLine();
+		String s1=s.toLowerCase();
+		String s2=new StringBuffer(s1).reverse().toString();
+		
+		if(s1.equals(s2)){
+			System.out.println("Its a palindrom ---");
+		}
+		else System.out.println("Not a palindrom---");
+
+
+----------------------------------------------------------------
+
+
+
+
+
+
+
+Convert a sentence "i love java" into "I Love Java" (capitalize each word).
+------------------------------------------------------------------------------
+Scanner sc=new Scanner(System.in);
+		String in_String=sc.nextLine();
+		String out="";
+		StringTokenizer stz=new StringTokenizer(in_String);
+		while(stz.hasMoreTokens()){
+			String st=stz.nextToken().toString();
+			if(st.charAt(0)>='a'&& st.charAt(0)<='z');
+			st=st.replace(st.charAt(0),(char)(st.charAt(0)-('a'-'A')));
+			out=out+st+" ";
+		}
+		System.out.println(out.trim());
+------------------------------------------------------------------------------
+
+
+
+
+Replace all occurrences of "is" with "was" in a sentence.
+-------------------------------------------------------------------------------
+String s="Enna is not good at java.He is learnign C++";
+		String s1=s.replaceAll("is","was");
+		System.out.println(s1);
+--------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+Without using length(), find the length of a string.
+-------------------------------------------------------------------
+Scanner sc=new Scanner(System.in);
+		String str=sc.nextLine();
+		
+		char[] charArray=str.toCharArray();
+		int length=0;
+		int i=0;
+		while(true){
+			try{
+			char ch=charArray[i];
+			i++;
+			length++;
+			}catch(Exception e){
+				break;
+			}
+		}
+		System.out.println(length);
+-------------------------------------------------------------------

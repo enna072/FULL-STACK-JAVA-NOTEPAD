@@ -1,0 +1,220 @@
+Data hiding:
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Data hiding means restricting direct access to the internal data(fields/variables) of a class and allowing access only through controlled methods.
+Data hiding ensures:
+	1. Internal State of the object cannot ne changed accidentally from outside of the 	class
+	2.We can controll that how the data would be read or modified.
+
+So, data hiding protects data from unauthorized access and misuse.
+Data hiding is achieved primarily using access modifiers-espicailly the private modifier - and providing getter/setter methods for controll access.
+
+	Steps to achieve Data hiding:
+	1.Declare class variable as private
+	-> this prevent direct access form outside the class
+	2.provide public getter and setter method to access or modify data in a controlled 	way.
+
+
+Q) If I can still get or set the data using methods, then how does that make it secure?
+***************************************************************************************
+Ans:
+In oops , security doesn't means nobody can ever access the data.
+It means the data cannot be accessed or changed in an uncontrolled or unsafe way.
+we,as a class designer , decides how much access other should have under what rule.
+so , the methods are controlled gates, not free access.
+For Example:
+To modify bankBakance the atm uses the Bankaccount Object.
+In BankAccount class there are two method defined how to modify the balance which contain proper condition.
+Now if the ATM wants to modify the balance , it must use those methods to manipulate the balance.ATM can't directly modify the balance.Means as a class designer we define the rule to use the BankAccoutn Object for the other users. And this means security.
+---------------------------------------------------------------------
+	public class BankAccount {
+    private double balance;  // Hidden data
+
+    // Controlled access through methods
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            System.out.println("Deposited: " + amount);
+        } else {
+            System.out.println("Invalid deposit!");
+        }
+    }
+
+    public void withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+            System.out.println("Withdrawn: " + amount);
+        } else {
+            System.out.println("Invalid or insufficient funds!");
+        }
+    }
+
+    public double getBalance() {
+        return balance;  // Read-only access
+    }
+}
+------------------------------------------------------------------------
+public class Main {
+    public static void main(String[] args) {
+        BankAccount acc = new BankAccount();
+
+        // Can't do: acc.balance = 10000; ❌ (data hidden)
+        acc.deposit(5000);   // Allowed (validated)
+        acc.withdraw(2000);  // Allowed (validated)
+        acc.withdraw(7000);  // Not allowed (fails check)
+
+        System.out.println("Final Balance: " + acc.getBalance());
+    }
+}
+--------------------------------------------------------------------------
+The data (balance) is still accessible indirectly,
+
+but only through safe operations (deposit/withdraw),
+
+and only under conditions you define.
+
+
+
+
+
+Abstraction:
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Abstruction means providing a set of services without highlighting the internal implementation.
+Imagine we have to perform CRUD operations. select(), insert() , update(), delete() operation.We can do it in two approaches:
+approach-1:
+---------------
+Create a class and provide inplementaion of all the methods.
+
+------------------------------------------------------------------------
+	public class service{
+		Connection con;
+		public service(){
+			con=DriverManager.gerConnection(url,user,pass);
+		}
+		public ArrayList<Object> select(){
+		------------------
+		------------------
+		}
+		
+		public int insert(){
+		------------------
+		------------------
+		}
+		public int update(){
+		------------------
+		------------------
+		}
+		public void delete(){
+		------------------
+		------------------
+		}
+	}
+---------------------------------------------------------------------------
+in this approach we are providing the services and the implementation of that services in the same class.Here we are not hiding any implementation.
+
+
+
+approach-2:
+------------------
+In this approach we will provide services through an interface. the interface will contain the services in the form of methods . 
+there would be an implementation class for that interface which will implement all the service related method.
+there would be a factory class , through which we will get the implementation class object and we will store that Object reference in the interface raferecne, since interface reference can hold implementation class object.
+
+Example:
+defining interface to provide service:
+-----------------------------------------------
+public interface Services{
+	//defining the services in the form of method
+	public ArrayList<Object> select();
+	public int insert();
+	public int update();
+	public void delete()
+}
+------------------------------------------------
+------------------------------------------------
+
+Provide implementation class:
+------------------------------------------------
+public class ServiceImpl implements Services{
+	String url=********;
+	String user=*******;
+	String pass=*******;
+	Connection con;
+	Statement st;
+
+	public ServiceImpl(){
+		con=DriverManager.getConnection(url,user,pass);
+		st=con.createStatement();
+	}
+
+	public ArrayList<Object> select(){
+		------------------
+		------------------
+		}
+		
+	public int insert(){
+	------------------
+	------------------
+	}
+	public int update(){
+	------------------
+	------------------
+	}
+	public void delete(){
+	------------------
+	------------------
+	}
+}
+----------------------------------------------------
+----------------------------------------------------
+
+Create a factory class to get the implementation class Object:
+--------------------------------------------------------------
+public class ServiceFactory{
+	public static Services servicesInstance;
+	//restrict object creation for the factory class by using private in constructor
+	private ServiceFactory(){
+	
+	}
+	//difine a method that return the implementation class object under Services 	//interface reference
+	public static getServiceInstance(){
+		if(serviceInstance==null){
+			serviceInstance=new ServiceImpl();
+		}
+	return serviceInstance;
+	}
+}
+-------------------------------------------------------------
+------------------------------------------------------------
+
+Now , use the functionalities of Service Interface as a developer:
+------------------------------------------------------------
+public class Main{
+	public static void main(String[]args){
+		Service s=ServiceFactory.getServiceInstance();
+		s.select();
+		s.update();
+		---------
+		---------
+		
+	}
+}
+-----------------------------------------------------------
+As  a developer we have used the functionality of the Service interface without knowing the internal implementation class. In fact there is no chance of knowing the info about internal implementation class. As a developer we are just end user, we don't need to worry about the internal implementation . even if any change is happen in the internal implementation , still we will get the same funtinality.
+
+And this is how abstruction is achieved.
+
+We can also achieve abstruction using abstruct class also.Since abstruct class allows method implementation(interface doesn,t allow) , this abstruction would be called partiall abstruction.
+
+abstruction provide sercurity and maintainability of the internal implementation.
+
+
+
+
+
+Encapsulation:
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Encapsulation is the process of binding data and corresponding methods in a single unit.
+Encapsulation =Data Hiding + abstraction.
+
+
+

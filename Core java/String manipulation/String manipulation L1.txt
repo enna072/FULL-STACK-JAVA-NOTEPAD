@@ -1,0 +1,126 @@
+String manipulation in java:
+TO perform String operations in java, Java has provided a set of predefined classes:
+	*java.lang.String 
+	*java.lang.StringBuffer
+	*java.lang.StringBuilder
+	*java.util.StringTokenizer
+
+Let's see what is immutable and mutabel object in java:
+
+
+Immutable object:
+	An immutable object is an object whose state (Value or field) can not be changed after it is created.Once it is created , it cannot be modified .And if any modification is done the modification will not change the current object state, it will be stored at newly created object.Means every modification creats a new object in case of immutable object.Since it doesn't change its state , it can not be corrupted by thread interference,and they are mostly Thread Safe..Immutable object mostly contains final fields.
+	Example:String , Integer,Float,Double,Boolean(all wrapper classes) etc.
+
+	String s1="java";
+	s1.concat("Programming");// it will add "programming" to java but will not store it 
+				//in the object that is being reffered by s1.
+	System.out.println(s1);//java
+
+
+Mutable Object:
+	A mutable object can be changed after creation.Means we can modify it fields , update values ,etc.If we modify it , new object will not be created.they are not mostly Thread safe.
+	Example:StringBuffer,StringBuilder ,etc.
+		
+		StringBuilder sb=new StringBuilder("Hello");
+		sb.append(" world");
+		System.out.println(sb);// Hello world
+
+*****************************************************************************************
+
+String constant pool(SCP):
+[https://medium.com/@bhangalekunal2631996/understanding-java-string-constant-pool-concepts-mechanisms-and-examples-with-diagrams-010122c7ced0]
+
+String constant pool (SCP) is a dedicated memory area for storing Stirng literals.
+SCP resides in Heap area(before java SCP was in Method area).
+
+When we enclose data using double quotes("") , jvm consider it as a string ,then JVM 	*First it checks whether the String is already in the SCP or not.
+If the literal is not availabel in the SCP then JVM creates a new String Object and Store it in Strign constant pool and return the reference of the newly created object in the SCP.
+
+But if it is existed , then JVM will not create any new object , rather it will return the referenc of the previously created String .
+
+		Example:
+		String str1="Java";// a new Object will be created in SCP
+		String str2="Programming";//a new Object will be created in SCP
+		String str3="Java";//new object will not be created , because, an Object 
+				   //with data "Java" alredy exists in SCP and JVM will 
+				   //return the previously created Object's reference
+
+		System.out.println(str1==str2);//false
+		System.out.println(str2==str3);//false
+		System.out.println(str3==str1);//true -->both refer to same object in SCP
+
+
+
+			
+
+*****************************************************************************************
+Now take a closer look on 
+		String str=new String("Hello");
+
+It performs Two operations.
+	Step1:Checks(or create) The String literal("Hello") in SCP , since we provided data
+		using double quotes("").
+		
+		If "Hello" is not existed in SCP, JVM will create an object in SCP.
+		If it is existed then JVM will not create any Object in SCP.
+	
+	Step2:Create a NEW String Object in the Heap , since we used "new" Keyword.
+
+So, in this case Two object will be created. But JVM will return the reference of the object that is in Heap memory .It will not return the reference of SCP.
+
+		Example:
+		String str1=new String("Hello");//str1 refers heap Object reference
+			String str2="Hello";//str2 refers SCP object reference
+			System.out.println(str1==str2);
+*****************************************************************************************
+Now , let's explore intern();
+
+	String str=new String("Hello").intern();
+	The intern() method forces a string object to be added to the SCP.
+	If "Hello" is not in SCP then it will be added to the SCP.If it is already existed
+	then it will return the existing reference.
+	In this case also, Two object will be created, one object in heap and another one is in SCP. But since we used intern(), it will return the reference of Object in SCP.
+SO, in case of intern(), str contain reference of SCP not the reference of heap objec.
+The heap object still existed, But since there is no reference pointing to the heap object, it become eligible for garbage collection.
+
+		Example:
+		String str1=new String("Hello").intern();//str1 refers to SCP object
+		String str2="Hello";//str2 refers SCP object
+		System.out.println(str1==str2);//true--->because both are same
+
+
+Note:
+If a String is in Heap but not in SCP and if it is referenced by a varaible Ex: str, then if we invoke intern() on str, it will change the str reference value also.then str will point to the SCP not in heap.
+
+		Example:
+			String str=new String("Hello");
+			str=str.concat("world");
+			String str2=str.intern();
+			System.out.println(str1==str2);O/P-->true
+
+explaination:
+	1.String str=new String("Hello");
+	for this line Two String object will be created , One in SCP and another one in Heap. and str will refer heap object.
+	
+	2.str=str.concat("world");
+	First, String Literal "world" wold be stored at SCP. Since String objects are immuatble,due to concatenation new String object will be created , and cancat() always create object at heap.So, newly created Object is "Helloworld". since "Helloworld" is created object not our provided literal, it will not be stored at SCP.so str now refers to the newly created object at heap.
+	
+	3.String str2=str.intern();
+intern() will do two thing.
+	 ** if the String "Helloworld" already exists in the SCP it will return the SCP reference.And it will not change the str reference value.str will still point to the heap object not SCP object.
+	**but in this case, we can see that the String "Helloworld" is in Heap, but not SCP.So,intern() will create a new Object in SCP and it will also change the object reference value of the str also , with SCP reference. SO, now str refers to the SCP , not heap object.
+
+	so,str2 and str both referse to the same object in SCP.So output is true.
+
+
+Note:
+concat() always create new  Object in Heap(since String is immutable).And newly created String is not a String literal(Our provided String), so ,a seperate object will not be created at SCP.
+		
+***************************************************************************************** 
+
+
+
+
+	
+

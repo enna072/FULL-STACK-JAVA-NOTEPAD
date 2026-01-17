@@ -1,0 +1,92 @@
+Q)If we install java software then two software would be installed, one is JDK and another is jre.Then what is the difference between JDK and jre? and what are their functionalities?
+*********************************************************************************************
+----> 
+The JRE is the java runtime enviroment . It is a package that contain everything necessary to run a compiled java program.java virtual machine (JVM) comes under JRE.It also includes the java class library,the "java" command and other infrastructure. It can not be used to create new programs.If we want to run a compiled java program then jre is must needed.So, jre is used by the users basically to run the program.
+
+On the other hand, JDK(java devlepement kit) is a full-featured SDK for java. It contains everything that JRE has.Along with this , it also contain a java compiler (javac command).
+So as a developer we need to compile and run the java code. To get both the functionality of compiling and runnign java code we need the functinality of both the java compiler and JRE functinalities.Thats why JDK contain both java compiler(javac) and functinalities of Jre to compile and execute java program.
+
+Upto java 8, jdk and jre comes as two seperate component.
+but from java 11 and onwards only jdk comes, not jre. Since the jdk contains the functionality of jre , then there is no need for a seperate jre.
+
+
+The "java" command comes under both in jdk and jre.(to run java for both developer and user).
+but "javac" command comes under jdk only.(to compile java code only for the developer).
+
+In older java , predefine class libraries resides inside in jre(rt.jar). Since jre is the part of jdk so the predefine classes are resides inside both in jdk and jre.
+
+but in modern java , There is no seperate jre, so the predefine java classes resides in jdk(jmods) only.
+---------------------------------------------------------------------------------------------
+
+
+
+NOTE:
+If we want to use javac or java or other java commands then we have to specify their location to the operating system.To specify the location we have to use path enviroment variable.
+Path environment variable is a system-wide(or user-wide) setting that tells the Operating System where to look for executable programs when a command is typed in the terminal or command prompt.(The commands are actually .exe files. Example :java--> java.exe, javac--->javac.exe,cmd--->cmd.ext etc).
+If we write(without path)
+--> java -version
+then we will get :
+-->>"'java' is not recognized as an internal or external command"
+b'z windows doesn't know where java.exe lives.
+
+
+If we add the path , then windows will find it easily.
+
+TO set path:
+--> set path="path_of_the_command"
+Use ";" to add multiple path in path environment variable.
+
+Environment variables are key–value pairs stored in your operating system that affect how programs and processes run.These tell Windows where to find software, how to run commands, or where to store data.
+
+There are two types of Environment variables:
+	1. User Environment Variable
+Belong only to the currently logged-in user.Stored under Windows account (e.g., C:\Users\YourName)
+Used only when Command Prompt is opened or a program is executed.
+Do not affect other users on the same computer
+	
+	2.System environment variable
+Apply to all users on the system.Stored at the system level.Require administrator privileges to modify.Used by all users, background services, and system processes
+
+
+
+Internal command:
+Internal commands are commands that are built into the command processor (cmd.exe).
+They are part of the shell itself — there’s no separate .exe file for them.It comes with the Operating system.Example:cd,dir,cls,copy....etc.
+These work even if your PATH is empty — because they are part of cmd.exe itself.
+
+External command:
+External commands are separate executable files — usually .exe, .bat, or .cmd — stored in system folders.These are the programms,that comes with some softwares that is installed on the top of the OS.Example:java,javac,calc,git.....etc.CMD looks it through path environment variable.
+
+When we want to execute any command, OS first check at the internal command list , it it is not found in the internal command list then it search it in the external commands means it search each and every path environment variable.Then , if it is not found then cmd will show:
+	 not recognized as an internal or external command,
+operable program or batch file.
+
+
+Q)what is a batch file?
+*******************************************************************************************
+---->A batch file is a text file that contains a sequence of commands (the same kind of commands you type in Command Prompt), executed one after another automatically.
+
+
+-------------------------------------------------------------------------------------------
+
+Q)what is the classpath environment variable?
+*******************************************************************************************
+-->The CLASSPATH environment variable tells the Java compiler (javac) and Java runtime (java) where to look for classes and packages that are not part of the Java standard library.
+If CLASSPATH is not set, Java by default searches:
+The current directory (.) for classes.
+
+When your Java program uses external libraries (for example, JDBC drivers, log4j, Gson, etc.),
+the JVM needs to know where those JAR files are.
+CLASSPATH is one way to tell it.
+CLASSPATH is specifically for the Java ecosystem —
+because the idea of "class loading" is part of the Java Virtual Machine (JVM).
+Other languages may have similar concepts (like Python’s sys.path or C#’s assembly references),
+but CLASSPATH is a Java-specific environment variable.
+
+
+				classpath
+For current directory -------->	.
+classes folder and one jar----> .;c:\my......
+For multiple jars-------------> .;c:\c1\..;c:\c2..
+
+

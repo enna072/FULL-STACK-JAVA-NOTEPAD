@@ -1,0 +1,20 @@
+Stack based Execution:
+******
+when a Thread starts execution of a code section , then for that particular thread a seperate memory section is alloted in stack memory area. which if the JVM stack for that Thread. And for each and every method call, a seperate frame is created . which is called Stack frame.
+
+The method is currently being executed, its stack frame is existed at the top of the JVM stack and that method is called as active method.
+
+Now , if any exception is arise in that active method, then JVM search for the Exception handler code. If no such code is existed then JVM propagates the Exception to its caller method without executing the remaing part of that active method. since , the remainig code don't execute, it is said that the method completes abruptly or terminated abnormally.
+Since, the method terminated abnormally, its stack frame would be popped out from the Thread's JVM stack.
+
+Now the Exception is propagated to it's caller method, which is now as active method.
+if JVM doesn't find any handling code in this method also, then the Exception is propagated to its caller method also and the this currntly executing method will be abnormally terminated.
+
+If no caller method contain any Exception handling code then the Exception would be propagated to the JVM. and then JVM will handle the Excepiton through default Exception handler and then Thread will the destroyed.
+
+so , we can conclude that, an exception can propagate upto the current Thread only, it doesn't go out of the Thread from which it is generated And Other Thread doesn't affected.
+so,abnormal termination is happen only in that Thread in Which Exception is created and has not been handled.
+
+
+
+******************************************
